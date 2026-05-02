@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Full Stack Development ePortfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+    header {
+      background: #1a1a1a;
+      color: #f5f3ee;
+      padding: 48px 40px 36px;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #aaa;
+      font-family: 'Courier New', monospace;
+    }
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px;
+    }
+    .intro {
+      margin-bottom: 48px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .intro strong { font-weight: bold; }
+    h2 {
+      font-size: 1.1rem;
+      font-family: 'Courier New', monospace;
+      font-weight: normal;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+    .sections {
+      display: grid;
+      gap: 16px;
+    }
+    .section-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .section-card:hover {
+      border-color: #1a1a1a;
+      background: #fafaf8;
+    }
+    .card-left { display: flex; align-items: baseline; gap: 18px; }
+    .card-num {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #999;
+      min-width: 24px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+    }
+    .card-arrow {
+      font-size: 1.1rem;
+      color: #bbb;
+    }
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #aaa;
+      border-top: 1px solid #ddd;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <header>
+    <h1>Full Stack Development — ePortfolio</h1>
+    <p>CET138 · Assignment 1</p>
+  </header>
+  <main>
+    <div class="intro">
+      <p>This portfolio demonstrates my understanding of the core technologies and concepts covered in the CET138 Full Stack Development module. Each section contains written explanations and working code examples.</p>
+    </div>
+    <h2>Sections</h2>
+    <div class="sections">
+      <a class="section-card" href="fullstack.html">
+        <div class="card-left">
+          <span class="card-num">01</span>
+          <span class="card-title">What is Full Stack Development?</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="section-card" href="html.html">
+        <div class="card-left">
+          <span class="card-num">02</span>
+          <span class="card-title">HTML</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="section-card" href="css.html">
+        <div class="card-left">
+          <span class="card-num">03</span>
+          <span class="card-title">CSS</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="section-card" href="bootstrap.html">
+        <div class="card-left">
+          <span class="card-num">04</span>
+          <span class="card-title">Bootstrap Framework</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="section-card" href="javascript.html">
+        <div class="card-left">
+          <span class="card-num">05</span>
+          <span class="card-title">JavaScript</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+      <a class="section-card" href="about.html">
+        <div class="card-left">
+          <span class="card-num">06</span>
+          <span class="card-title">About me</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+  </main>
+  <footer>CET138 Full Stack Development · ePortfolio</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

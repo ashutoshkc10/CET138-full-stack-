@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>03 — CSS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    nav a:hover { color: #fff; }
+    nav .sep { color: #444; }
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+    h2 { font-size: 1.15rem; margin: 40px 0 14px; font-weight: bold; }
+    h3 { font-size: 1rem; margin: 24px 0 10px; font-weight: bold; font-family: 'Courier New', monospace; }
+    p { margin-bottom: 16px; }
+    ul { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+
+    pre {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    code {
+      font-family: 'Courier New', monospace;
+      background: #e8e6e0;
+      padding: 1px 5px;
+      font-size: 0.88em;
+    }
+    pre code { background: none; padding: 0; font-size: inherit; }
+
+    .demo {
+      border: 1px solid #ddd;
+      background: #fff;
+      margin: 16px 0 32px;
+    }
+    .demo-label {
+      background: #f0ede8;
+      border-bottom: 1px solid #ddd;
+      padding: 7px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .demo-content { padding: 24px 28px; }
+
+    .note {
+      background: #fff;
+      border-left: 3px solid #1a1a1a;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      border-bottom: 2px solid #1a1a1a;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    td { border-bottom: 1px solid #e0e0e0; padding: 9px 12px; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── Demo-specific styles (scoped with prefixes) ── */
+
+    /* Box model */
+    .bm-box {
+      background: #c8dff8;
+      border: 4px solid #2255aa;
+      padding: 20px;
+      margin: 12px;
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: #1a1a1a;
+    }
+
+    /* Selectors */
+    .sel-p { color: #555; }
+    #sel-unique { color: #2255aa; font-weight: bold; }
+    .sel-highlight { background: #fff3c0; padding: 2px 4px; }
+    .sel-hover-me {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sel-hover-me:hover { background: #555; }
+
+    /* Flexbox demo */
+    .flex-container {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0ede8;
+      padding: 16px;
+    }
+    .flex-item {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 16px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      text-align: center;
+      flex: 1;
+    }
+    .flex-item.grow { flex: 2; background: #444; }
+
+    /* Grid demo */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .grid-item {
+      background: #e8eef8;
+      border: 1px solid #b8c8e8;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .grid-item.span2 { grid-column: span 2; background: #c8dff8; }
+
+    /* Typography demo */
+    .type-demo h4 {
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+    .type-demo p {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: #444;
+      letter-spacing: 0.01em;
+    }
+
+    /* Transition / animation demo */
+    .anim-box {
+      width: 60px;
+      height: 60px;
+      background: #1a1a1a;
+      transition: transform 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+    }
+    .anim-box:hover {
+      transform: scale(1.4) rotate(15deg);
+      background: #2255aa;
+    }
+
+    /* Variables demo */
+    :root {
+      --demo-primary: #2255aa;
+      --demo-accent: #e8932a;
+      --demo-radius: 0px;
+    }
+    .var-card {
+      border: 2px solid var(--demo-primary);
+      border-radius: var(--demo-radius);
+      padding: 16px 20px;
+      max-width: 280px;
+    }
+    .var-card-title {
+      color: var(--demo-primary);
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+    .var-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 7px 16px;
+      background: var(--demo-accent);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Pseudo-elements */
+    .pseudo-list { list-style: none; margin: 0; padding: 0; }
+    .pseudo-list li {
+      padding: 8px 0 8px 22px;
+      border-bottom: 1px solid #eee;
+      position: relative;
+    }
+    .pseudo-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #2255aa;
+      font-family: 'Courier New', monospace;
+    }
+    .pseudo-list li:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <main>
+    <div class="section-label">Section 03</div>
+    <h1>CSS — Cascading Style Sheets</h1>
+
+    <p>CSS (Cascading Style Sheets) is the language used to control the <strong>visual presentation</strong> of HTML documents. While HTML defines the structure and meaning of content, CSS determines how that content looks — colours, fonts, spacing, layout, and more.</p>
+
+    <p>The word "cascading" refers to the way CSS rules are applied: when multiple rules target the same element, the browser resolves which one wins using a set of rules based on <strong>specificity</strong>, <strong>inheritance</strong>, and <strong>source order</strong>.</p>
+
+    <h2>How CSS is Applied</h2>
+    <p>There are three ways to add CSS to an HTML document:</p>
+    <pre><code>&lt;!-- 1. External stylesheet (recommended) --&gt;
+&lt;link rel="stylesheet" href="style.css" /&gt;
+
+&lt;!-- 2. Internal (inside &lt;head&gt;) --&gt;
+&lt;style&gt;
+  h1 { color: navy; }
+&lt;/style&gt;
+
+&lt;!-- 3. Inline (on the element itself — avoid for maintainability) --&gt;
+&lt;p style="color: red;"&gt;This text is red.&lt;/p&gt;</code></pre>
+    <div class="note">External stylesheets are preferred because they separate content from presentation and can be reused across multiple HTML files.</div>
+
+    <h2>Selectors</h2>
+    <p>Selectors target which elements a CSS rule applies to.</p>
+    <table>
+      <thead><tr><th>Selector</th><th>Targets</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Element</td><td>All elements of that type</td><td><code>p { }</code></td></tr>
+        <tr><td>Class (<code>.</code>)</td><td>Elements with that class</td><td><code>.card { }</code></td></tr>
+        <tr><td>ID (<code>#</code>)</td><td>The element with that unique ID</td><td><code>#header { }</code></td></tr>
+        <tr><td>Descendant</td><td>Elements nested inside another</td><td><code>nav a { }</code></td></tr>
+        <tr><td>Pseudo-class</td><td>Elements in a particular state</td><td><code>a:hover { }</code></td></tr>
+        <tr><td>Pseudo-element</td><td>A specific part of an element</td><td><code>p::first-line { }</code></td></tr>
+        <tr><td>Attribute</td><td>Elements with a specific attribute</td><td><code>input[type="email"] { }</code></td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>/* Element selector */
+p { color: #444; }
+
+/* Class selector */
+.highlight { background: yellow; }
+
+/* ID selector */
+#main-title { font-size: 2rem; }
+
+/* Descendant: targets &lt;a&gt; inside &lt;nav&gt; only */
+nav a { text-decoration: none; }
+
+/* Pseudo-class: changes on hover */
+button:hover { background: #333; color: white; }</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Selectors</div>
+      <div class="demo-content">
+        <p class="sel-p">Paragraph using element selector — <span class="sel-highlight">this span uses a class selector</span></p>
+        <p id="sel-unique" style="margin-top:10px;">This paragraph uses an ID selector (#sel-unique)</p>
+        <div style="margin-top:14px;">
+          <span class="sel-hover-me">Hover over me (pseudo-class :hover)</span>
+        </div>
+      </div>
+    </div>
+
+    <h2>The Box Model</h2>
+    <p>Every HTML element is treated as a rectangular box. The box model describes how the total space an element occupies is calculated:</p>
+    <ul>
+      <li><strong>Content</strong> — the text or child elements inside</li>
+      <li><strong>Padding</strong> — space inside the border, between content and border</li>
+      <li><strong>Border</strong> — a line surrounding the padding</li>
+      <li><strong>Margin</strong> — transparent space outside the border, separating elements</li>
+    </ul>
+    <pre><code>.box {
+  width: 200px;
+  padding: 20px;        /* space inside */
+  border: 4px solid navy;
+  margin: 12px;         /* space outside */
+  box-sizing: border-box; /* padding included in width */
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Box Model</div>
+      <div class="demo-content">
+        <div style="background:#e8eef8;padding:16px;display:inline-block;font-family:'Courier New',monospace;font-size:0.8rem;color:#555;">
+          margin (outside)
+          <div style="background:#c8dff8;padding:16px;margin:12px 0;border:4px solid #2255aa;">
+            border
+            <div style="background:#e8f4e8;padding:16px;margin:8px 0;">
+              padding
+              <div style="background:#fff;padding:10px;text-align:center;border:1px dashed #aaa;">content</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>CSS Flexbox</h2>
+    <p>Flexbox is a one-dimensional layout system that arranges items in a row or column and distributes space between them. It is the standard tool for building navigation bars, card rows, and centred layouts.</p>
+    <pre><code>.container {
+  display: flex;
+  justify-content: space-between; /* horizontal alignment */
+  align-items: center;            /* vertical alignment */
+  gap: 12px;
+}
+
+.item-wide {
+  flex: 2; /* takes twice as much space as other items */
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Flexbox</div>
+      <div class="demo-content">
+        <div class="flex-container">
+          <div class="flex-item">Item 1<br/><span style="opacity:0.6;font-size:0.7rem;">flex: 1</span></div>
+          <div class="flex-item grow">Item 2 (wider)<br/><span style="opacity:0.6;font-size:0.7rem;">flex: 2</span></div>
+          <div class="flex-item">Item 3<br/><span style="opacity:0.6;font-size:0.7rem;">flex: 1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>CSS Grid</h2>
+    <p>CSS Grid is a two-dimensional layout system — it can handle both rows and columns simultaneously, making it ideal for full page layouts and complex grid-based designs.</p>
+    <pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 10px;
+}
+
+.span-two {
+  grid-column: span 2; /* element takes up 2 columns */
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — CSS Grid</div>
+      <div class="demo-content">
+        <div class="grid-container">
+          <div class="grid-item span2">Spans 2 columns</div>
+          <div class="grid-item">Col 3</div>
+          <div class="grid-item">Col 1</div>
+          <div class="grid-item">Col 2</div>
+          <div class="grid-item">Col 3</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>CSS Variables (Custom Properties)</h2>
+    <p>CSS variables let you store reusable values — like brand colours or spacing sizes — in one place and reference them throughout the stylesheet. They make themes and updates much easier to manage.</p>
+    <pre><code>:root {
+  --primary: #2255aa;
+  --accent: #e8932a;
+}
+
+.card {
+  border-color: var(--primary);
+}
+
+.button {
+  background: var(--accent);
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — CSS Variables</div>
+      <div class="demo-content">
+        <div class="var-card">
+          <div class="var-card-title">Card Title</div>
+          <p style="font-size:0.88rem;color:#555;">Border colour and title colour are both driven by the <code>--demo-primary</code> variable.</p>
+          <div class="var-btn">Button using --demo-accent</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Pseudo-elements</h2>
+    <p>Pseudo-elements (<code>::before</code>, <code>::after</code>) let you insert generated content before or after an element's actual content using CSS alone — without adding extra HTML tags.</p>
+    <pre><code>li::before {
+  content: "→ ";
+  color: navy;
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — ::before pseudo-element</div>
+      <div class="demo-content">
+        <ul class="pseudo-list">
+          <li>HTML structures the content</li>
+          <li>CSS styles the content</li>
+          <li>JavaScript adds behaviour</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Transitions and Hover Effects</h2>
+    <p>CSS transitions allow properties to change smoothly over time rather than jumping instantly.</p>
+    <pre><code>.box {
+  background: #1a1a1a;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.box:hover {
+  transform: scale(1.4) rotate(15deg);
+  background: navy;
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Hover to see transition</div>
+      <div class="demo-content">
+        <div class="anim-box">Hover</div>
+      </div>
+    </div>
+
+    <h2>Summary</h2>
+    <p>CSS is what transforms raw HTML content into visually designed web pages. The key concepts are: the cascade and specificity, the box model, selectors, Flexbox and Grid for layout, variables for maintainability, and pseudo-classes and pseudo-elements for fine-grained control. Together these tools cover virtually everything needed to build professional, responsive web interfaces.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

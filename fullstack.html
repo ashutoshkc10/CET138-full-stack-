@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>01 — What is Full Stack Development?</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    nav a:hover { color: #fff; }
+    nav .sep { color: #444; }
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 36px 0 14px;
+      font-weight: bold;
+    }
+    p { margin-bottom: 16px; }
+    ul { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+
+    /* Diagram */
+    .diagram {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 32px;
+      margin: 32px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+    .diagram-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin-bottom: 24px;
+    }
+    .layer {
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 4px;
+    }
+    .layer-label {
+      width: 120px;
+      font-size: 0.75rem;
+      color: #888;
+      display: flex;
+      align-items: center;
+      padding-right: 12px;
+      flex-shrink: 0;
+    }
+    .layer-box {
+      flex: 1;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .layer-box.frontend { background: #e8f4e8; border: 1px solid #b8d8b8; }
+    .layer-box.backend  { background: #e8eef8; border: 1px solid #b8c8e8; }
+    .layer-box.database { background: #f8ece8; border: 1px solid #e8c8b8; }
+    .layer-box span { font-size: 0.78rem; color: #555; }
+    .arrow {
+      text-align: center;
+      color: #bbb;
+      font-size: 0.9rem;
+      margin: 2px 0 2px 134px;
+    }
+
+    /* Tech table */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+    .tech-table th {
+      text-align: left;
+      border-bottom: 2px solid #1a1a1a;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tech-table td {
+      border-bottom: 1px solid #fcfbfb;
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    .tech-table tr:last-child td { border-bottom: none; }
+
+    .explanation {
+      background: #fff;
+      border-left: 3px solid #1a1a1a;
+      padding: 20px 24px;
+      margin: 28px 0;
+      font-size: 0.97rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <main>
+    <div class="section-label">Section 01</div>
+    <h1>What is Full Stack Development?</h1>
+
+    <p>Full stack development refers to the practice of building both the <strong>front-end</strong> (what users see and interact with) and the <strong>back-end</strong> (the server, database, and business logic) of a web application. A developer who works across both layers is called a <strong>full stack developer</strong>.</p>
+
+    <p>The term "stack" refers to the collection of technologies layered on top of each other to make an application work. Each layer has a distinct responsibility, and together they form a complete, functional system.</p>
+
+    <h2>The Three Layers</h2>
+
+    <div class="diagram">
+      <div class="diagram-title">Web Application Stack</div>
+      <div class="layer">
+        <div class="layer-label">Front-End</div>
+        <div class="layer-box frontend">
+          <strong>Client Side</strong>
+          <span>HTML · CSS · JavaScript · Frameworks (React, Vue)</span>
+        </div>
+      </div>
+      <div class="arrow">↕ HTTP Requests &amp; Responses</div>
+      <div class="layer">
+        <div class="layer-label">Back-End</div>
+        <div class="layer-box backend">
+          <strong>Server Side</strong>
+          <span>Node.js · Python · PHP · Java · APIs / REST</span>
+        </div>
+      </div>
+      <div class="arrow">↕ Queries &amp; Results</div>
+      <div class="layer">
+        <div class="layer-label">Database</div>
+        <div class="layer-box database">
+          <strong>Data Layer</strong>
+          <span>MySQL · PostgreSQL · MongoDB · SQLite</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation">
+      <strong>How this works:</strong> When a user visits a website, the browser (client) sends an HTTP request to the server. The server processes that request — often querying a database — and sends back a response, usually as HTML, JSON, or other data. The browser then renders what the user sees.
+    </div>
+
+    <h2>Front-End vs Back-End vs Full Stack</h2>
+    <table class="tech-table">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Responsibility</th>
+          <th>Example Technologies</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Front-End Developer</strong></td>
+          <td>Builds the user interface — layouts, styling, interactivity</td>
+          <td>HTML, CSS, JavaScript, React</td>
+        </tr>
+        <tr>
+          <td><strong>Back-End Developer</strong></td>
+          <td>Handles server logic, authentication, APIs, and databases</td>
+          <td>Node.js, Python, PHP, SQL</td>
+        </tr>
+        <tr>
+          <td><strong>Full Stack Developer</strong></td>
+          <td>Works across both layers — can build and maintain a complete application</td>
+          <td>All of the above</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Common Technology Stacks</h2>
+    <p>Developers often refer to specific combinations of technologies by name. Some well-known stacks include:</p>
+    <ul>
+      <li><strong>LAMP</strong> — Linux, Apache, MySQL, PHP</li>
+      <li><strong>MEAN</strong> — MongoDB, Express.js, Angular, Node.js</li>
+      <li><strong>MERN</strong> — MongoDB, Express.js, React, Node.js</li>
+      <li><strong>JAMstack</strong> — JavaScript, APIs, Markup (static-first approach)</li>
+    </ul>
+    <p>The choice of stack depends on the project requirements, team skills, and performance needs.</p>
+
+    <h2>Why Full Stack Matters</h2>
+    <p>A full stack developer can take a feature from concept to deployment without needing to hand off between separate teams. This makes them valuable in smaller teams and startups, where one person often needs to work on multiple parts of the system. They also have a better understanding of how all layers interact, which helps in debugging and system design.</p>
+
+    <p>For example, if a form on the front-end isn't saving data correctly, a full stack developer can trace the issue through the JavaScript code, the API endpoint on the server, and the database query — rather than needing to rely on other specialists for each layer.</p>
+
+    <h2>What This Module Covers</h2>
+    <p>This module focuses on the foundational front-end technologies that every full stack developer must know: <strong>HTML</strong> for structure, <strong>CSS</strong> for styling, <strong>Bootstrap</strong> for responsive layout, and <strong>JavaScript</strong> for dynamic behaviour. These form the client-side foundation that sits on top of any back-end system.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>04 — Bootstrap Framework</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    /* Page chrome — not Bootstrap */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    site-nav {
+      display: block;
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    site-nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    site-nav a:hover { color: #fff; }
+    .sep { color: #444; }
+
+    .page-main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .page-h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .page-h2 {
+      font-size: 1.15rem;
+      margin: 40px 0 14px;
+      font-weight: bold;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .page-p { margin-bottom: 16px; }
+
+    pre {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    code {
+      font-family: 'Courier New', monospace;
+      background: #e8e6e0;
+      padding: 1px 5px;
+      font-size: 0.88em;
+    }
+    pre code { background: none; padding: 0; font-size: inherit; }
+
+    .demo {
+      border: 1px solid #ddd;
+      background: #fff;
+      margin: 16px 0 32px;
+    }
+    .demo-label {
+      background: #f0ede8;
+      border-bottom: 1px solid #ddd;
+      padding: 7px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .demo-content { padding: 24px 28px; }
+
+    .note {
+      background: #fff;
+      border-left: 3px solid #1a1a1a;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    page-table {
+      display: block;
+      width: 100%;
+      margin: 16px 0 24px;
+    }
+    page-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    page-table th {
+      text-align: left;
+      border-bottom: 2px solid #1a1a1a;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    page-table td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 9px 12px;
+      vertical-align: top;
+    }
+    page-table tr:last-child td { border-bottom: none; }
+
+    /* Grid ruler */
+    .grid-ruler {
+      background: #f0ede8;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #888;
+      text-align: center;
+      margin-bottom: 4px;
+      border: 1px dashed #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <div class="page-main">
+    <div class="section-label">Section 04</div>
+    <h1 class="page-h1">Bootstrap Framework</h1>
+
+    <p class="page-p">Bootstrap is an open-source front-end framework originally developed by Twitter. It provides a large collection of ready-made CSS classes and JavaScript components that allow developers to build responsive, mobile-first websites quickly and consistently, without writing all the CSS from scratch.</p>
+
+    <p class="page-p">Bootstrap is one of the most widely used CSS frameworks in the world. It handles common patterns — grids, buttons, forms, navigation bars, modals — so developers can focus on their application's specific functionality.</p>
+
+    <h2 class="page-h2">Including Bootstrap</h2>
+    <p class="page-p">The quickest way to use Bootstrap is via a CDN (Content Delivery Network) link added to the HTML <code>&lt;head&gt;</code>:</p>
+
+    <pre><code>&lt;!-- CSS (in &lt;head&gt;) --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet" /&gt;
+
+&lt;!-- JavaScript bundle (before &lt;/body&gt;) — needed for interactive components --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;
+&lt;/script&gt;</code></pre>
+
+    <div class="note">Alternatively, Bootstrap can be installed via npm (<code>npm install bootstrap</code>) and imported into a build pipeline such as Webpack or Vite for larger projects.</div>
+
+    <h2 class="page-h2">The Grid System</h2>
+    <p class="page-p">Bootstrap's grid system is the core of its layout engine. It divides the page into <strong>12 columns</strong> and uses classes like <code>col-4</code> (takes 4 of 12 columns) to control how wide elements are at different screen sizes.</p>
+
+    <page-table>
+      <table>
+        <thead><tr><th>Class prefix</th><th>Breakpoint</th><th>Screen width</th></tr></thead>
+        <tbody>
+          <tr><td><code>col-</code></td><td>Extra small</td><td>&lt; 576px (all screens)</td></tr>
+          <tr><td><code>col-sm-</code></td><td>Small</td><td>≥ 576px</td></tr>
+          <tr><td><code>col-md-</code></td><td>Medium</td><td>≥ 768px</td></tr>
+          <tr><td><code>col-lg-</code></td><td>Large</td><td>≥ 992px</td></tr>
+          <tr><td><code>col-xl-</code></td><td>Extra large</td><td>≥ 1200px</td></tr>
+        </tbody>
+      </table>
+    </page-table>
+
+    <pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;!-- Full width on mobile, half on medium screens, one-third on large --&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Column A&lt;/div&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Column B&lt;/div&gt;
+    &lt;div class="col-12 col-md-12 col-lg-4"&gt;Column C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Bootstrap Grid (resize window to see responsive behaviour)</div>
+      <div class="demo-content">
+        <div class="container-fluid p-0">
+          <div class="row g-2">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="grid-ruler">col-12 / col-md-6 / col-lg-4<br/>Column A</div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="grid-ruler">col-12 / col-md-6 / col-lg-4<br/>Column B</div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-4">
+              <div class="grid-ruler">col-12 / col-md-12 / col-lg-4<br/>Column C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Utility Classes</h2>
+    <p class="page-p">Bootstrap provides hundreds of utility classes for spacing, typography, colour, display, and alignment. These follow a consistent naming pattern and eliminate the need to write custom CSS for common adjustments.</p>
+
+    <pre><code>&lt;!-- Margin and Padding: m = margin, p = padding --&gt;
+&lt;!-- 0–5 scale, t/b/s/e/x/y for sides --&gt;
+&lt;div class="mt-3 mb-2 px-4"&gt;Spaced element&lt;/div&gt;
+
+&lt;!-- Text alignment --&gt;
+&lt;p class="text-center"&gt;Centred text&lt;/p&gt;
+&lt;p class="text-end"&gt;Right-aligned text&lt;/p&gt;
+
+&lt;!-- Background and text colour --&gt;
+&lt;div class="bg-dark text-white p-3"&gt;Dark background, white text&lt;/div&gt;
+&lt;div class="bg-warning text-dark p-3"&gt;Warning background&lt;/div&gt;
+
+&lt;!-- Display utilities --&gt;
+&lt;span class="d-none d-md-inline"&gt;Hidden on mobile, visible on md+&lt;/span&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Utility Classes</div>
+      <div class="demo-content">
+        <div class="bg-dark text-white p-3 mb-2" style="font-family:'Courier New',monospace;font-size:0.85rem;">bg-dark text-white p-3</div>
+        <div class="bg-warning text-dark p-3 mb-2" style="font-family:'Courier New',monospace;font-size:0.85rem;">bg-warning text-dark p-3</div>
+        <div class="bg-success text-white p-3 mb-2" style="font-family:'Courier New',monospace;font-size:0.85rem;">bg-success text-white p-3</div>
+        <p class="text-center mt-3" style="font-size:0.9rem;">This paragraph uses <code>text-center</code></p>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Buttons</h2>
+    <p class="page-p">Bootstrap provides styled button classes that cover the full range of UI states — primary actions, secondary, destructive, and more.</p>
+
+    <pre><code>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Delete&lt;/button&gt;
+&lt;button class="btn btn-outline-dark"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-sm btn-success"&gt;Small success&lt;/button&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Buttons</div>
+      <div class="demo-content d-flex flex-wrap gap-2">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-danger">Delete</button>
+        <button class="btn btn-outline-dark">Outline</button>
+        <button class="btn btn-sm btn-success">Small success</button>
+        <button class="btn btn-warning text-dark">Warning</button>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Forms</h2>
+    <p class="page-p">Bootstrap styles form controls consistently across browsers and provides classes for labels, inputs, validation states, and layout.</p>
+
+    <pre><code>&lt;form&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="email" class="form-label"&gt;Email address&lt;/label&gt;
+    &lt;input type="email" class="form-control" id="email" /&gt;
+  &lt;/div&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="role" class="form-label"&gt;Role&lt;/label&gt;
+    &lt;select class="form-select" id="role"&gt;
+      &lt;option&gt;Front-End&lt;/option&gt;
+      &lt;option&gt;Back-End&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="form-check mb-3"&gt;
+    &lt;input class="form-check-input" type="checkbox" id="agree" /&gt;
+    &lt;label class="form-check-label" for="agree"&gt;I agree to the terms&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;button class="btn btn-primary"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Bootstrap Form</div>
+      <div class="demo-content">
+        <form onsubmit="event.preventDefault();" style="max-width:400px;">
+          <div class="mb-3">
+            <label for="bs-email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="bs-email" placeholder="you@example.com"/>
+          </div>
+          <div class="mb-3">
+            <label for="bs-role" class="form-label">Role</label>
+            <select class="form-select" id="bs-role">
+              <option>Front-End Developer</option>
+              <option>Back-End Developer</option>
+              <option>Full Stack Developer</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="bs-msg" class="form-label">Message</label>
+            <textarea class="form-control" id="bs-msg" rows="3"></textarea>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="bs-agree"/>
+            <label class="form-check-label" for="bs-agree">I agree to the terms</label>
+          </div>
+          <button class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Cards</h2>
+    <p class="page-p">Cards are a flexible content container with an optional header, image, body, and footer. They are commonly used for blog post previews, product listings, and dashboard panels.</p>
+
+    <pre><code>&lt;div class="card" style="width: 300px;"&gt;
+  &lt;div class="card-header"&gt;Featured&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Some supporting text inside the card body.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Go somewhere&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer text-muted"&gt;Last updated 3 mins ago&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Cards in a Grid</div>
+      <div class="demo-content">
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="card h-100">
+              <div class="card-header">HTML</div>
+              <div class="card-body">
+                <h5 class="card-title">Structure</h5>
+                <p class="card-text" style="font-size:0.88rem;">HTML provides the skeleton and meaning of web content using semantic elements.</p>
+                <a href="2-html.html" class="btn btn-sm btn-outline-dark">View section</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card h-100">
+              <div class="card-header">CSS</div>
+              <div class="card-body">
+                <h5 class="card-title">Presentation</h5>
+                <p class="card-text" style="font-size:0.88rem;">CSS controls the visual appearance: colours, fonts, layout, and animations.</p>
+                <a href="3-css.html" class="btn btn-sm btn-outline-dark">View section</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card h-100">
+              <div class="card-header">JavaScript</div>
+              <div class="card-body">
+                <h5 class="card-title">Behaviour</h5>
+                <p class="card-text" style="font-size:0.88rem;">JavaScript adds interactivity and dynamic functionality to web pages.</p>
+                <a href="5-javascript.html" class="btn btn-sm btn-outline-dark">View section</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Navbar</h2>
+    <p class="page-p">Bootstrap's navbar component includes responsive collapse behaviour — on small screens the links collapse into a hamburger menu, which expands on click. This requires the Bootstrap JavaScript bundle.</p>
+
+    <pre><code>&lt;nav class="navbar navbar-expand-md navbar-dark bg-dark"&gt;
+  &lt;div class="container-fluid"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;MySite&lt;/a&gt;
+    &lt;button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navMenu"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="navMenu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Responsive Navbar (collapse button visible on small screens)</div>
+      <div class="demo-content p-0">
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">MySite</a>
+            <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#demoNav">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="demoNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Modal</h2>
+    <p class="page-p">Modals are dialog boxes that overlay the page. Bootstrap handles the open/close logic through <code>data-bs-toggle</code> attributes — no custom JavaScript required for basic usage.</p>
+
+    <pre><code>&lt;!-- Trigger button --&gt;
+&lt;button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal"&gt;
+  Open Modal
+&lt;/button&gt;
+
+&lt;!-- Modal markup --&gt;
+&lt;div class="modal fade" id="myModal" tabindex="-1"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;
+        &lt;h5 class="modal-title"&gt;Modal Title&lt;/h5&gt;
+        &lt;button class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-body"&gt;Modal content goes here.&lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button class="btn btn-secondary" data-bs-dismiss="modal"&gt;Close&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Modal (click to open)</div>
+      <div class="demo-content">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Open Modal</button>
+      </div>
+    </div>
+
+    <!-- Modal element -->
+    <div class="modal fade" id="demoModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Bootstrap Modal</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>This modal is created entirely with Bootstrap classes and <code>data-bs-*</code> attributes. No custom JavaScript was needed to make it open or close.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Alerts</h2>
+    <p class="page-p">Bootstrap alert components display contextual feedback messages. Adding <code>alert-dismissible</code> and a close button makes them dismissible with no custom JS.</p>
+
+    <pre><code>&lt;div class="alert alert-success alert-dismissible fade show"&gt;
+  &lt;strong&gt;Success!&lt;/strong&gt; Your changes have been saved.
+  &lt;button class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="alert alert-danger"&gt;
+  &lt;strong&gt;Error!&lt;/strong&gt; Something went wrong.
+&lt;/div&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output — Alerts</div>
+      <div class="demo-content">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <strong>Success!</strong> Your changes have been saved.
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+          <strong>Warning!</strong> Please review your input before continuing.
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div class="alert alert-danger" role="alert">
+          <strong>Error!</strong> Something went wrong. Please try again.
+        </div>
+      </div>
+    </div>
+
+    <h2 class="page-h2">Summary</h2>
+    <p class="page-p">Bootstrap dramatically speeds up front-end development by providing a consistent, well-tested design system out of the box. Its 12-column grid handles responsive layouts across all screen sizes with a few class names. Its utility classes replace the need for much custom CSS, and its interactive components (modals, navbars, alerts) work with minimal or no JavaScript. The key to using Bootstrap well is understanding which classes to combine and when to extend with custom CSS rather than fighting the framework.</p>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

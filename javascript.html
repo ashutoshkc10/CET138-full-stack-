@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>05 — JavaScript</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    nav a:hover { color: #fff; }
+    .sep { color: #444; }
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+    h2 { font-size: 1.15rem; margin: 40px 0 14px; font-weight: bold; }
+    h3 { font-size: 1rem; margin: 24px 0 10px; font-weight: bold; font-family: 'Courier New', monospace; }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+
+    pre {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    code {
+      font-family: 'Courier New', monospace;
+      background: #e8e6e0;
+      padding: 1px 5px;
+      font-size: 0.88em;
+    }
+    pre code { background: none; padding: 0; }
+
+    .demo {
+      border: 1px solid #ddd;
+      background: #fff;
+      margin: 16px 0 32px;
+    }
+    .demo-label {
+      background: #f0ede8;
+      border-bottom: 1px solid #ddd;
+      padding: 7px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .demo-content { padding: 24px 28px; }
+
+    .note {
+      background: #fff;
+      border-left: 3px solid #1a1a1a;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      border-bottom: 2px solid #1a1a1a;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    td { border-bottom: 1px solid #e0e0e0; padding: 9px 12px; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── Demo-specific styles ── */
+    .js-btn {
+      padding: 8px 18px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .js-btn:hover { background: #444; }
+    .js-btn.secondary {
+      background: #fff;
+      color: #1a1a1a;
+      border: 1px solid #1a1a1a;
+    }
+    .js-btn.secondary:hover { background: #f0ede8; }
+    .js-output {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #f5f3ee;
+      border: 1px solid #ddd;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      min-height: 40px;
+    }
+    .js-input {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      background: #fafaf8;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    /* Todo list */
+    #todo-list { list-style: none; margin: 0; padding: 0; }
+    #todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+    }
+    #todo-list li:last-child { border-bottom: none; }
+    #todo-list li.done span { text-decoration: line-through; color: #aaa; }
+    .todo-del {
+      background: none;
+      border: none;
+      color: #bbb;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .todo-del:hover { color: #c00; }
+    .todo-check {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      font-size: 0.92rem;
+      background: #fafaf8;
+      transition: background 0.15s;
+      font-family: Georgia, serif;
+    }
+    .quiz-option:hover { background: #f0ede8; }
+    .quiz-option.correct { background: #e8f4e8; border-color: #5a9a5a; color: #1a4a1a; }
+    .quiz-option.wrong { background: #fae8e8; border-color: #c05050; color: #4a1a1a; }
+    #quiz-result { margin-top: 14px; font-family: 'Courier New', monospace; font-size: 0.9rem; }
+
+    /* Counter */
+    #counter-display {
+      font-size: 2.5rem;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 16px;
+      letter-spacing: 0.05em;
+    }
+    .counter-controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+       <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <main>
+    <div class="section-label">Section 05</div>
+    <h1>JavaScript</h1>
+
+    <p>JavaScript is the programming language of the web. Unlike HTML and CSS — which are declarative and describe what content should look and be — JavaScript is an imperative, full programming language that controls <strong>how</strong> a page behaves. It can respond to user events, modify the page in real time, validate forms, fetch data from servers, and much more.</p>
+
+    <p>JavaScript runs in the browser (client-side) and, with Node.js, also on the server (server-side). It is one of the three core technologies of the web, and the only one that adds behaviour and logic.</p>
+
+    <h2>Including JavaScript</h2>
+    <pre><code>&lt;!-- External file (recommended) --&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- Inline script --&gt;
+&lt;script&gt;
+  console.log('Hello from JavaScript');
+&lt;/script&gt;</code></pre>
+
+    <div class="note">The <code>defer</code> attribute tells the browser to download the script in the background and run it after the HTML has fully parsed — this avoids blocking the page load and ensures elements exist before the script tries to interact with them.</div>
+
+    <h2>Variables and Data Types</h2>
+    <p>JavaScript has three ways to declare variables: <code>var</code> (old, function-scoped), <code>let</code> (block-scoped, reassignable), and <code>const</code> (block-scoped, cannot be reassigned). Modern code uses <code>let</code> and <code>const</code>.</p>
+
+    <pre><code>const name = "Alice";          // string — cannot be reassigned
+let age = 24;                  // number — can be reassigned
+let isLoggedIn = false;        // boolean
+let scores = [85, 92, 78];     // array
+let user = {                   // object
+  name: "Alice",
+  role: "developer"
+};
+
+console.log(name);             // "Alice"
+console.log(typeof age);       // "number"
+console.log(scores[1]);        // 92
+console.log(user.role);        // "developer"</code></pre>
+
+    <h2>Functions</h2>
+    <p>Functions are reusable blocks of code. JavaScript has several ways to define them:</p>
+    <pre><code>// Function declaration
+function greet(name) {
+  return "Hello, " + name + "!";
+}
+
+// Arrow function (concise, modern syntax)
+const add = (a, b) => a + b;
+
+// Default parameters
+function greetUser(name = "Guest") {
+  return `Welcome, ${name}!`; // template literal
+}
+
+console.log(greet("Bob"));        // "Hello, Bob!"
+console.log(add(3, 7));           // 10
+console.log(greetUser());         // "Welcome, Guest!"</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — Functions &amp; Template Literals</div>
+      <div class="demo-content">
+        <input class="js-input" id="fn-name" type="text" placeholder="Enter your name"/>
+        <button class="js-btn" onclick="runGreet()">Run greet(name)</button>
+        <div class="js-output" id="fn-output">Output will appear here…</div>
+      </div>
+    </div>
+
+    <h2>Control Flow</h2>
+    <pre><code>// if / else if / else
+const score = 72;
+
+if (score >= 80) {
+  console.log("Distinction");
+} else if (score >= 60) {
+  console.log("Pass");
+} else {
+  console.log("Fail");
+}
+// → "Pass"
+
+// Ternary operator (shorthand)
+const label = score >= 60 ? "Pass" : "Fail";
+
+// for loop
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+
+// Array methods (functional style)
+const marks = [55, 72, 88, 43, 91];
+const passing = marks.filter(m => m >= 60);
+const doubled = marks.map(m => m * 2);
+const total = marks.reduce((sum, m) => sum + m, 0);</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — Control Flow: Grade Calculator</div>
+      <div class="demo-content">
+        <input class="js-input" id="grade-input" type="number" placeholder="Enter a score (0–100)" min="0" max="100"/>
+        <button class="js-btn" onclick="calcGrade()">Calculate Grade</button>
+        <div class="js-output" id="grade-output">Output will appear here…</div>
+      </div>
+    </div>
+
+    <h2>DOM Manipulation</h2>
+    <p>The DOM (Document Object Model) is the browser's in-memory representation of the HTML page. JavaScript can read and change the DOM to update what the user sees without reloading the page.</p>
+
+    <pre><code>// Select elements
+const title = document.getElementById("main-title");
+const buttons = document.querySelectorAll(".btn");
+
+// Read and change content
+title.textContent = "Updated Title";
+title.style.color = "navy";
+
+// Add and remove CSS classes
+title.classList.add("highlighted");
+title.classList.remove("hidden");
+title.classList.toggle("active");
+
+// Create and insert new elements
+const newItem = document.createElement("li");
+newItem.textContent = "New list item";
+document.querySelector("ul").appendChild(newItem);</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — DOM Manipulation</div>
+      <div class="demo-content">
+        <p id="dom-target" style="font-size:1.1rem;padding:10px;border:1px solid #ddd;text-align:center;">I am a paragraph element in the DOM.</p>
+        <div style="margin-top:12px;">
+          <button class="js-btn" onclick="domChangeText()">Change Text</button>
+          <button class="js-btn" onclick="domChangeColor()">Change Colour</button>
+          <button class="js-btn secondary" onclick="domReset()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Event Listeners</h2>
+    <p>Events are things that happen in the browser — a click, a keypress, a form submission, a page load. JavaScript listens for these events and runs code in response.</p>
+
+    <pre><code>const button = document.getElementById("my-btn");
+
+// Add an event listener
+button.addEventListener("click", function(event) {
+  console.log("Button clicked!");
+  console.log(event.target); // the element that was clicked
+});
+
+// Arrow function shorthand
+button.addEventListener("click", (e) => {
+  e.preventDefault(); // stop default browser action (e.g. form submit)
+  console.log("Clicked:", e.target.textContent);
+});
+
+// Listen for keyboard input
+const input = document.getElementById("search");
+input.addEventListener("input", (e) => {
+  console.log("Current value:", e.target.value);
+});</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — Event Listeners: Click Counter</div>
+      <div class="demo-content">
+        <div id="counter-display">0</div>
+        <div class="counter-controls">
+          <button class="js-btn" onclick="counterChange(-1)">− Decrease</button>
+          <button class="js-btn secondary" onclick="counterReset()">Reset</button>
+          <button class="js-btn" onclick="counterChange(1)">+ Increase</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Arrays and Objects</h2>
+    <pre><code>// Arrays
+const fruits = ["apple", "banana", "cherry"];
+fruits.push("date");            // add to end
+fruits.pop();                   // remove from end
+fruits.includes("banana");      // true
+fruits.indexOf("cherry");       // 2
+
+// Array methods
+const numbers = [1, 2, 3, 4, 5];
+const evens = numbers.filter(n => n % 2 === 0);  // [2, 4]
+const squares = numbers.map(n => n ** 2);         // [1, 4, 9, 16, 25]
+const sum = numbers.reduce((acc, n) => acc + n, 0); // 15
+
+// Objects
+const student = {
+  name: "Alice",
+  age: 21,
+  grades: [78, 85, 90]
+};
+
+// Destructuring
+const { name, age } = student;
+const [first, ...rest] = student.grades;
+
+// Spread operator
+const updated = { ...student, age: 22 };</code></pre>
+
+    <h2>Fetch API (Async JavaScript)</h2>
+    <p>Modern JavaScript uses the Fetch API to request data from servers without reloading the page. Fetch returns a <strong>Promise</strong> — a value that will be available later. The <code>async/await</code> syntax makes this look like synchronous code.</p>
+
+    <pre><code>// Fetch data from a public API
+async function getUser(id) {
+  try {
+    const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const user = await response.json();
+    console.log(user.name, user.email);
+  } catch (error) {
+    console.error("Failed to fetch:", error.message);
+  }
+}
+
+getUser(1);</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — Fetch API (fetches from JSONPlaceholder public API)</div>
+      <div class="demo-content">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input class="js-input" id="fetch-id" type="number" value="1" min="1" max="10" style="width:80px;margin-bottom:0;"/>
+          <button class="js-btn" onclick="fetchUser()" style="margin-bottom:0;">Fetch User</button>
+        </div>
+        <div class="js-output" id="fetch-output" style="margin-top:12px;">Click "Fetch User" to load data from the API…</div>
+      </div>
+    </div>
+
+    <h2>Practical Example: To-Do List</h2>
+    <p>This example combines DOM manipulation, event listeners, arrays, and functions into a working to-do list — a classic JavaScript exercise that demonstrates how all the pieces work together.</p>
+
+    <pre><code>let todos = [];
+
+function addTodo(text) {
+  todos.push({ text, done: false });
+  renderTodos();
+}
+
+function toggleTodo(index) {
+  todos[index].done = !todos[index].done;
+  renderTodos();
+}
+
+function deleteTodo(index) {
+  todos.splice(index, 1);
+  renderTodos();
+}
+
+function renderTodos() {
+  const list = document.getElementById("todo-list");
+  list.innerHTML = "";
+
+  todos.forEach((todo, i) => {
+    const li = document.createElement("li");
+    li.className = todo.done ? "done" : "";
+    li.innerHTML = `
+      &lt;span&gt;
+        &lt;input type="checkbox" ${todo.done ? "checked" : ""}
+               onchange="toggleTodo(${i})" /&gt;
+        ${todo.text}
+      &lt;/span&gt;
+      &lt;button onclick="deleteTodo(${i})"&gt;✕&lt;/button&gt;
+    `;
+    list.appendChild(li);
+  });
+}</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — To-Do List</div>
+      <div class="demo-content">
+        <div style="display:flex;gap:10px;">
+          <input class="js-input" id="todo-input" type="text" placeholder="Add a task…" style="margin-bottom:0;" onkeydown="if(event.key==='Enter') addTodo()"/>
+          <button class="js-btn" onclick="addTodo()" style="white-space:nowrap;">Add Task</button>
+        </div>
+        <ul id="todo-list" style="margin-top:16px;"></ul>
+        <p id="todo-empty" style="font-family:'Courier New',monospace;font-size:0.8rem;color:#aaa;margin-top:8px;">No tasks yet. Add one above.</p>
+      </div>
+    </div>
+
+    <h2>Practical Example: Quiz</h2>
+    <p>This interactive quiz demonstrates event handling, conditional logic, and dynamic DOM updates.</p>
+
+    <div class="demo">
+      <div class="demo-label">Live Demo — JavaScript Quiz</div>
+      <div class="demo-content">
+        <p id="quiz-question" style="font-weight:bold;margin-bottom:16px;">Which keyword declares a block-scoped variable that <em>cannot</em> be reassigned?</p>
+        <div id="quiz-options">
+          <button class="quiz-option" onclick="checkAnswer(this, false)">var</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">let</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true)">const</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">function</button>
+        </div>
+        <div id="quiz-result"></div>
+        <button class="js-btn secondary" onclick="resetQuiz()" style="margin-top:14px;">Reset Quiz</button>
+      </div>
+    </div>
+
+    <h2>Summary</h2>
+    <p>JavaScript brings web pages to life. The key concepts are: variables and data types, functions (including arrow functions), control flow (if/else, loops, array methods), DOM manipulation (selecting elements, changing content and style), event listeners (responding to clicks, input, and other actions), and asynchronous operations (Fetch API with async/await). These building blocks combine to create everything from simple form validation to full single-page applications.</p>
+  </main>
+
+  <script>
+    // ── Greet demo ──
+    function runGreet() {
+      const name = document.getElementById('fn-name').value.trim();
+      const out = document.getElementById('fn-output');
+      const greet = (n = 'Guest') => `Hello, ${n}! Welcome to the portfolio.`;
+      out.textContent = greet(name || undefined);
+    }
+
+    // ── Grade calculator ──
+    function calcGrade() {
+      const val = parseInt(document.getElementById('grade-input').value);
+      const out = document.getElementById('grade-output');
+      if (isNaN(val) || val < 0 || val > 100) {
+        out.textContent = 'Please enter a number between 0 and 100.';
+        return;
+      }
+      let grade;
+      if (val >= 70) grade = 'Distinction (A)';
+      else if (val >= 60) grade = 'Merit (B)';
+      else if (val >= 50) grade = 'Pass (C)';
+      else grade = 'Fail';
+      out.textContent = `Score: ${val} → Grade: ${grade}`;
+    }
+
+    // ── DOM demo ──
+    const domOrigText = 'I am a paragraph element in the DOM.';
+    const domOrigStyle = '';
+
+    function domChangeText() {
+      const el = document.getElementById('dom-target');
+      el.textContent = 'Text changed by JavaScript via element.textContent!';
+    }
+    function domChangeColor() {
+      const el = document.getElementById('dom-target');
+      el.style.background = '#e8eef8';
+      el.style.color = '#2255aa';
+      el.style.borderColor = '#b8c8e8';
+    }
+    function domReset() {
+      const el = document.getElementById('dom-target');
+      el.textContent = domOrigText;
+      el.style.background = '';
+      el.style.color = '';
+      el.style.borderColor = '';
+    }
+
+    // ── Counter ──
+    let count = 0;
+    function counterChange(delta) {
+      count += delta;
+      document.getElementById('counter-display').textContent = count;
+    }
+    function counterReset() {
+      count = 0;
+      document.getElementById('counter-display').textContent = 0;
+    }
+
+    // ── Fetch demo ──
+    async function fetchUser() {
+      const id = document.getElementById('fetch-id').value || 1;
+      const out = document.getElementById('fetch-output');
+      out.textContent = 'Fetching…';
+      try {
+        const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const user = await res.json();
+        out.textContent = `Name: ${user.name}\nUsername: ${user.username}\nEmail: ${user.email}\nCompany: ${user.company.name}\nCity: ${user.address.city}`;
+      } catch (err) {
+        out.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    // ── To-do list ──
+    let todos = [];
+
+    function addTodo() {
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ text, done: false });
+      input.value = '';
+      renderTodos();
+    }
+
+    function toggleTodo(index) {
+      todos[index].done = !todos[index].done;
+      renderTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      renderTodos();
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      const empty = document.getElementById('todo-empty');
+      list.innerHTML = '';
+      empty.style.display = todos.length ? 'none' : 'block';
+
+      todos.forEach((todo, i) => {
+        const li = document.createElement('li');
+        li.className = todo.done ? 'done' : '';
+
+        const left = document.createElement('span');
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'todo-check';
+        cb.checked = todo.done;
+        cb.onchange = () => toggleTodo(i);
+
+        const txt = document.createTextNode(todo.text);
+        left.appendChild(cb);
+        left.appendChild(txt);
+
+        const del = document.createElement('button');
+        del.className = 'todo-del';
+        del.textContent = '✕';
+        del.onclick = () => deleteTodo(i);
+
+        li.appendChild(left);
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+
+    // ── Quiz ──
+    let answered = false;
+    function checkAnswer(btn, correct) {
+      if (answered) return;
+      answered = true;
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach(o => o.style.pointerEvents = 'none');
+      btn.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) {
+        options.forEach(o => {
+          if (o.onclick.toString().includes('true')) o.classList.add('correct');
+        });
+      }
+      const result = document.getElementById('quiz-result');
+      result.textContent = correct
+        ? '✓ Correct! const declares a block-scoped variable that cannot be reassigned.'
+        : '✗ Not quite. const is the keyword that prevents reassignment.';
+      result.style.color = correct ? '#1a4a1a' : '#4a1a1a';
+    }
+    function resetQuiz() {
+      answered = false;
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach(o => {
+        o.classList.remove('correct', 'wrong');
+        o.style.pointerEvents = '';
+      });
+      document.getElementById('quiz-result').textContent = '';
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

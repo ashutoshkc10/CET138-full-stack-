@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    nav a:hover { color: #fff; }
+    .sep { color: #444; }
+
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Header block */
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 48px;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      background: #1a1a1a;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5f3ee;
+      font-family: 'Courier New', monospace;
+      font-size: 2rem;
+      letter-spacing: -2px;
+      user-select: none;
+    }
+    .profile-text h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 4px;
+    }
+    .profile-text .username {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .profile-text .tagline {
+      font-size: 0.97rem;
+      color: #555;
+    }
+
+    /* Section headings */
+    .block {
+      margin-bottom: 40px;
+    }
+    .block-label {
+      font-family: 'Courier New', monospace;
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #0e0d0d;
+      margin-bottom: 16px;
+    }
+
+    /* Details grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #ddd;
+      border: 1px solid #ddd;
+    }
+    .detail-cell {
+      background: #fff;
+      padding: 16px 20px;
+    }
+    .detail-cell .label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-bottom: 4px;
+    }
+    .detail-cell .value {
+      font-size: 0.97rem;
+      color: #1a1a1a;
+    }
+    .detail-cell.full {
+      grid-column: span 2;
+    }
+
+    /* About text */
+    .about-text p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    /* Module list */
+    .module-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #ddd;
+      background: #fff;
+    }
+    .module-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 20px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+    }
+    .module-list li:last-child { border-bottom: none; }
+    .module-num {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #bbb;
+      min-width: 20px;
+    }
+
+    /* Skills tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 5px 14px;
+      border: 1px solid #ccc;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      background: #fff;
+      color: #444;
+    }
+
+    /* Contact row */
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: #ddd;
+      border: 1px solid #ddd;
+    }
+    .contact-item {
+      background: #fff;
+      padding: 14px 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .contact-item .c-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      min-width: 100px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #aaa;
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 560px) {
+      .profile-header { flex-direction: column; gap: 20px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-cell.full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <main>
+
+    <!-- Profile header -->
+    <div class="profile-header">
+        <h1>Ashutosh kc</h1>
+        <div class="tagline">Full Stack Development student — CET138 ·</div>
+      </div>
+    </div>
+
+    <!-- Student details -->
+    <div class="block">
+      <div class="block-label">Student Information</div>
+      <div class="details-grid">
+        <div class="detail-cell">
+          <div class="label">Full Name</div>
+          <div class="value">Ashutosh kc</div>
+        </div>
+        <div class="detail-cell">
+          <div class="label">Username</div>
+          <div class="value" style="font-family:'Courier New',monospace;">bj18ml</div>
+        </div>
+        <div class="detail-cell">
+          <div class="label">Student ID</div>
+          <div class="value" style="font-family:'Courier New',monospace;">250656235</div>
+        </div>
+        <div class="detail-cell">
+          <div class="label">Semester &amp; Year</div>
+          <div class="value">2nd semester,year 1</div>
+        </div>
+        <div class="detail-cell full">
+          <div class="label">University</div>
+          <div class="value">University of sunderland</div>
+        </div>
+        <div class="detail-cell full">
+          <div class="label">College Email</div>
+          <div class="value" style="font-family:'Courier New',monospace;">bj18ml@student.sunderland.ac.uk</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="block">
+      <div class="block-label">About Me</div>
+      <div class="about-text">
+        <p>I am a first-year student from Nepal, currently in my second semester studying BSc (Hons) Cyber Security and Digital Forensics at the University of Sunderland. Alongside my core degree, I am taking CET138 Full Stack Development as part of my programme, which has given me a solid grounding in how modern web applications are built from the ground up</p>
+        <p>I am drawn to the security field because of how it sits at the intersection of problem-solving, critical thinking, and real-world impact. My goal is to work as a SOC Analyst — monitoring threats, responding to incidents, and helping organisations stay one step ahead. This portfolio is a small reflection of the technical skills I am building along the way.</p>
+      </div>
+    </div>
+
+    <!-- Module portfolio sections -->
+    <div class="block">
+      <div class="block-label">Portfolio Sections — CET138</div>
+      <ul class="module-list">
+        <li><span class="module-num">01</span> <a href="fullstack.html" style="color:inherit;text-decoration:none;">What is Full Stack Development?</a></li>
+        <li><span class="module-num">02</span> <a href="html.html" style="color:inherit;text-decoration:none;">HTML</a></li>
+        <li><span class="module-num">03</span> <a href="css.html" style="color:inherit;text-decoration:none;">CSS</a></li>
+        <li><span class="module-num">04</span> <a href="bootstrap.html" style="color:inherit;text-decoration:none;">Bootstrap Framework</a></li>
+        <li><span class="module-num">05</span> <a href="javascript.html" style="color:inherit;text-decoration:none;">JavaScript</a></li>
+      </ul>
+    </div>
+
+    <!-- Skills -->
+    <div class="block">
+      <div class="block-label">Skills Covered</div>
+      <div class="tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Bootstrap 5</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">DOM Manipulation</span>
+        <span class="tag">Fetch API</span>
+        <span class="tag">Flexbox</span>
+        <span class="tag">CSS Grid</span>
+        <span class="tag">Semantic HTML</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>CET138 Full Stack Development · ePortfolio</footer>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

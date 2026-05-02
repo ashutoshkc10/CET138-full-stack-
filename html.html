@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>02 — HTML</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f5f3ee;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 14px 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    nav a:hover { color: #fff; }
+    nav .sep { color: #444; }
+    main {
+      max-width: 780px;
+      margin: 56px auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 40px 0 14px;
+      font-weight: bold;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 24px 0 10px;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+
+    /* Code block */
+    pre {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    code {
+      font-family: 'Courier New', monospace;
+      background: #e8e6e0;
+      padding: 1px 5px;
+      font-size: 0.88em;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Demo box */
+    .demo {
+      border: 1px solid #ddd;
+      background: #fff;
+      margin: 16px 0 28px;
+    }
+    .demo-label {
+      background: #f0ede8;
+      border-bottom: 1px solid #ddd;
+      padding: 7px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .demo-content {
+      padding: 24px 28px;
+    }
+
+    /* Attribute table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      border-bottom: 2px solid #1a1a1a;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 9px 12px;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .note {
+      background: #fff;
+      border-left: 3px solid #1a1a1a;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Demo: contact form */
+    .demo-content form { display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
+    .demo-content label { font-size: 0.9rem; font-weight: bold; }
+    .demo-content input, .demo-content textarea, .demo-content select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      background: #fafaf8;
+    }
+    .demo-content button {
+      padding: 9px 18px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    /* Demo: table */
+    .demo-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .demo-table th { background: #1a1a1a; color: #fff; padding: 8px 12px; text-align: left; font-weight: normal; font-family: 'Courier New', monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .demo-table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .demo-table tr:last-child td { border-bottom: none; }
+    .demo-table tr:nth-child(even) td { background: #f8f8f5; }
+  </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg" style="background:#a89ab9;">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">&#8592; Home</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link-top nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link-top nav-link" href="about.html">About Me</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <main>
+    <div class="section-label">Section 02</div>
+    <h1>HTML — HyperText Markup Language</h1>
+
+    <p>HTML (HyperText Markup Language) is the standard language used to create the structure and content of web pages. It uses <strong>elements</strong> made up of opening and closing <strong>tags</strong> to mark up text, images, links, and other content so browsers know how to display them.</p>
+
+    <p>HTML is not a programming language — it does not have logic or conditions. It is a <em>markup language</em>: it describes the meaning and structure of content, not how it should look (that is CSS's job) or behave (that is JavaScript's job).</p>
+
+    <h2>Document Structure</h2>
+    <p>Every HTML file follows a standard structure. Below is the basic skeleton that all pages are built on:</p>
+
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;My Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Page content goes here --&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <div class="note">
+      <strong>Explanation:</strong> <code>&lt;!DOCTYPE html&gt;</code> tells the browser this is an HTML5 document. The <code>&lt;head&gt;</code> contains metadata (not visible to the user), and <code>&lt;body&gt;</code> contains everything the user sees. The <code>charset</code> meta tag ensures characters like £ and é display correctly.
+    </div>
+
+    <h2>Semantic HTML</h2>
+    <p>Semantic elements describe the purpose of their content rather than just how it looks. Using semantic HTML makes pages more accessible (screen readers understand it), easier for search engines to index, and easier for developers to maintain.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>&lt;header&gt;</code></td><td>Introductory content or navigation for a page/section</td></tr>
+        <tr><td><code>&lt;nav&gt;</code></td><td>A set of navigation links</td></tr>
+        <tr><td><code>&lt;main&gt;</code></td><td>The primary content of the document (only one per page)</td></tr>
+        <tr><td><code>&lt;section&gt;</code></td><td>A thematically grouped section of content</td></tr>
+        <tr><td><code>&lt;article&gt;</code></td><td>A self-contained piece of content (e.g. a blog post)</td></tr>
+        <tr><td><code>&lt;aside&gt;</code></td><td>Content tangentially related to the main content (e.g. a sidebar)</td></tr>
+        <tr><td><code>&lt;footer&gt;</code></td><td>Footer for the page or a section</td></tr>
+        <tr><td><code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code></td><td>An image with an associated caption</td></tr>
+      </tbody>
+    </table>
+
+    <pre><code>&lt;!-- Non-semantic (avoid) --&gt;
+&lt;div id="header"&gt;
+  &lt;div id="nav"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Semantic (preferred) --&gt;
+&lt;header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+
+    <h2>Common HTML Elements</h2>
+
+    <h3>Headings</h3>
+    <pre><code>&lt;h1&gt;Main Page Heading&lt;/h1&gt;
+&lt;h2&gt;Sub-section Heading&lt;/h2&gt;
+&lt;h3&gt;Smaller Sub-section&lt;/h3&gt;
+&lt;!-- h1 through h6 available --&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output</div>
+      <div class="demo-content">
+        <h1 style="font-size:1.6rem;margin-bottom:4px;">Main Page Heading (h1)</h1>
+        <h2 style="font-size:1.2rem;font-weight:bold;margin-bottom:4px;">Sub-section Heading (h2)</h2>
+        <h3 style="font-size:1rem;font-weight:bold;">Smaller Sub-section (h3)</h3>
+      </div>
+    </div>
+
+    <h3>Lists</h3>
+    <pre><code>&lt;!-- Unordered list --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered list --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Plan&lt;/li&gt;
+  &lt;li&gt;Design&lt;/li&gt;
+  &lt;li&gt;Build&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output</div>
+      <div class="demo-content" style="display:flex;gap:48px;flex-wrap:wrap;">
+        <div>
+          <strong style="font-family:'Courier New',monospace;font-size:0.8rem;">Unordered</strong>
+          <ul style="margin-top:8px;">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-family:'Courier New',monospace;font-size:0.8rem;">Ordered</strong>
+          <ol style="margin-top:8px;">
+            <li>Plan</li><li>Design</li><li>Build</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <h3>Links and Images</h3>
+    <pre><code>&lt;!-- Anchor link --&gt;
+&lt;a href="https://example.com" target="_blank"&gt;Visit Example&lt;/a&gt;
+
+&lt;!-- Image with alt text --&gt;
+&lt;img src="photo.jpg" alt="A description of the image" width="400" /&gt;
+
+&lt;!-- Image inside a figure with caption --&gt;
+&lt;figure&gt;
+  &lt;img src="chart.png" alt="Bar chart showing monthly sales" /&gt;
+  &lt;figcaption&gt;Monthly sales data, Q1 2024&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+    <div class="note">The <code>alt</code> attribute is essential for accessibility — it describes the image to screen reader users and displays if the image fails to load. The <code>target="_blank"</code> attribute opens links in a new tab.</div>
+
+    <h3>HTML Tables</h3>
+    <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Role&lt;/th&gt;
+      &lt;th&gt;Language&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Alice&lt;/td&gt;
+      &lt;td&gt;Front-End&lt;/td&gt;
+      &lt;td&gt;JavaScript&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Bob&lt;/td&gt;
+      &lt;td&gt;Back-End&lt;/td&gt;
+      &lt;td&gt;Python&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output</div>
+      <div class="demo-content">
+        <table class="demo-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Language</th></tr></thead>
+          <tbody>
+            <tr><td>Alice</td><td>Front-End</td><td>JavaScript</td></tr>
+            <tr><td>Bob</td><td>Back-End</td><td>Python</td></tr>
+            <tr><td>Carol</td><td>Full Stack</td><td>Node.js</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>HTML Forms</h3>
+    <p>Forms collect user input and submit it to a server. Each input element has a <code>type</code> attribute that determines what kind of input it accepts.</p>
+
+    <pre><code>&lt;form action="/submit" method="POST"&gt;
+  &lt;label for="name"&gt;Full Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required /&gt;
+
+  &lt;label for="email"&gt;Email Address&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required /&gt;
+
+  &lt;label for="role"&gt;Role&lt;/label&gt;
+  &lt;select id="role" name="role"&gt;
+    &lt;option value="frontend"&gt;Front-End&lt;/option&gt;
+    &lt;option value="backend"&gt;Back-End&lt;/option&gt;
+    &lt;option value="fullstack"&gt;Full Stack&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <div class="demo">
+      <div class="demo-label">Live Output</div>
+      <div class="demo-content">
+        <form onsubmit="event.preventDefault(); alert('Form submitted! (demo only)')">
+          <label for="d-name">Full Name</label>
+          <input type="text" id="d-name" placeholder="Ashutosh kc" />
+          <label for="d-email">Email Address</label>
+          <input type="email" id="d-email" placeholder="ashukc@example.com" />
+          <label for="d-role">Role</label>
+          <select id="d-role">
+            <option>Front-End</option>
+            <option>Back-End</option>
+            <option>Full Stack</option>
+          </select>
+          <label for="d-msg">Message</label>
+          <textarea id="d-msg" rows="3" placeholder="Your message..."></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <h2>HTML Attributes</h2>
+    <p>Attributes provide additional information about elements. They are written inside the opening tag as name="value" pairs.</p>
+    <table>
+      <thead><tr><th>Attribute</th><th>Used On</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code></td><td>Any element</td><td>Unique identifier — used in CSS and JavaScript</td></tr>
+        <tr><td><code>class</code></td><td>Any element</td><td>Groups elements for CSS styling (reusable)</td></tr>
+        <tr><td><code>href</code></td><td><code>&lt;a&gt;</code></td><td>URL the link points to</td></tr>
+        <tr><td><code>src</code></td><td><code>&lt;img&gt;</code>, <code>&lt;script&gt;</code></td><td>Path to the resource</td></tr>
+        <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>Alternative text for images (accessibility)</td></tr>
+        <tr><td><code>required</code></td><td>Form inputs</td><td>Makes the field mandatory before form can submit</td></tr>
+        <tr><td><code>type</code></td><td><code>&lt;input&gt;</code></td><td>Specifies input type: text, email, number, password, etc.</td></tr>
+        <tr><td><code>data-*</code></td><td>Any element</td><td>Custom data attributes for use with JavaScript</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Summary</h2>
+    <p>HTML provides the foundation of every web page. Knowing how to write well-structured, semantic HTML ensures content is accessible, SEO-friendly, and easy to style and extend with CSS and JavaScript. The examples above cover the most commonly used elements: document structure, headings, lists, links, images, tables, and forms.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
